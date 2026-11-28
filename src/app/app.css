@@ -4311,3 +4311,42 @@ button.stat-chip {
 .mode-card:disabled {
   cursor: progress;
 }
+
+/* 웹 · 토큰 더 받기 안내(토스 토큰 판매 전) */
+.token-help {
+  text-align: center;
+}
+.token-help .ico {
+  margin: 0 auto;
+}
+.token-ways {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.token-ways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+.token-ways li .ico {
+  flex-shrink: 0;
+  margin: 0;
+}
+.token-ways span {
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.token-ways b {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}

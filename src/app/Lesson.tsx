@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { Icon } from "../assets/Icon";
 import { Mascot, type Mood } from "../assets/Mascot";
 import { api, type ApiError, type Evaluation, type QuestionSet } from "../lib/api";
@@ -11,6 +10,7 @@ import { canWatchAd, watchAdForToken } from "../lib/tokens";
 import { SECTION } from "./PathHome";
 import { Confetti, QuickCheckCard, RewardChips } from "./Reward";
 import { ResultDetail } from "./ResultDetail";
+import { TokenHelpDialog, useTokenHelp } from "./TokenHelp";
 
 type Phase = "ready" | "recording" | "checked" | "analyzing" | "result" | "quota";
 
@@ -40,6 +40,8 @@ export function Lesson(props: Props) {
   const [reward, setReward] = useState<Gain | null>(null);
   const [showDetail, setShowDetail] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [helpDialog, setHelpDialog] = useState(false);
+  const tokenHelp = useTokenHelp(() => setHelpDialog(true));
   const recorder = useAnswerRecorder();
   const evalKey = useRef(crypto.randomUUID()); // 같은 답변 재전송 = 같은 키 → 추가 차감 없음
   const result = results[question.number];
@@ -129,6 +131,7 @@ export function Lesson(props: Props) {
 
   return (
     <div className="lesson">
+      {helpDialog && <TokenHelpDialog onClose={() => setHelpDialog(false)} />}
       {reward?.goalJustReached && <Confetti />}
       <header className="lesson-top">
         <button className="icon-btn" onClick={onClose} aria-label="학습 경로로 돌아가기">
@@ -291,9 +294,9 @@ export function Lesson(props: Props) {
                 광고 보고 토큰 받기
               </button>
             ) : (
-              <Link to="/membership#tokens" className="btn btn-secondary">
-                토큰 · 이용권
-              </Link>
+              <button className="btn btn-secondary" onClick={tokenHelp}>
+                토큰 더 받기
+              </button>
             )}
             <button className="btn btn-primary" onClick={onClose}>
               경로로

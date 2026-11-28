@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Icon, type IconName } from "../assets/Icon";
 import { Mascot } from "../assets/Mascot";
 import { CoachMarks } from "./CoachMarks";
@@ -12,6 +12,7 @@ import { DAILY_GOAL, type GameState } from "../lib/game";
 import { levelFromXp } from "../lib/level";
 import { LEVEL_UP_EVENT } from "../lib/progress";
 import { Confetti } from "./Reward";
+import { TokenHelpDialog, useTokenHelp } from "./TokenHelp";
 import { isMuted, play, setMuted } from "../lib/sfx";
 
 type Props = {
@@ -41,13 +42,14 @@ const NAV: { to: string; label: string; tab?: string; icon: IconName; end?: bool
 export function AppShell({ uid, game, tokens, level, ads, plan, coachReady, onEditPrefs, children }: Props) {
   const [menu, setMenu] = useState(false);
   const [adDialog, setAdDialog] = useState(false);
-  const navigate = useNavigate();
+  const [helpDialog, setHelpDialog] = useState(false);
+  const tokenHelp = useTokenHelp(() => setHelpDialog(true));
   const lv = level ?? { ...levelFromXp(game.xp), xp: game.xp };
-  // + 버튼: 앱(무료)은 광고 보고 토큰 받기, 그 밖에는 토큰 · 이용권 안내
+  // + 버튼: 앱(무료)은 광고 보고 토큰 받기, 웹은 토큰 구매(토스 심사 통과 후) 또는 앱 광고 · 요금제 안내
   const onPlus = () => {
     play("tap", { volume: 0.5 });
     if (canWatchAd(plan)) setAdDialog(true);
-    else navigate("/membership#tokens");
+    else tokenHelp();
   };
   const stats = (compact?: boolean) => <Stats game={game} level={lv} tokens={tokens} compact={compact} onPlus={onPlus} />;
   const [muted, setMute] = useState(isMuted);
@@ -130,6 +132,7 @@ export function AppShell({ uid, game, tokens, level, ads, plan, coachReady, onEd
       <main className="app-main">{children}</main>
       {deleting && <DeleteAccountDialog onClose={() => setDeleting(false)} />}
       {adDialog && <AdDialog ads={ads ?? null} onClose={() => setAdDialog(false)} />}
+      {helpDialog && <TokenHelpDialog onClose={() => setHelpDialog(false)} />}
       <LevelUpToast />
       {coachReady && <CoachMarks uid={uid} />}
 
