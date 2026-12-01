@@ -3,6 +3,7 @@ import {
   GoogleAuthProvider,
   OAuthProvider,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
   type User,
@@ -35,6 +36,11 @@ export function signInWithApple() {
   provider.addScope("email");
   provider.setCustomParameters({ locale: "ko" });
   return signInWithPopup(auth, provider);
+}
+
+/** 이메일 · 비밀번호 로그인(운영자가 만든 계정만 — 결제대행사 심사용 테스트 계정 등). 회원가입은 열지 않는다. */
+export function signInWithEmail(email: string, password: string) {
+  return signInWithEmailAndPassword(auth, email.trim(), password);
 }
 
 export const signOut = () => (nativeApp ? callNative("openAccount") : firebaseSignOut(auth));

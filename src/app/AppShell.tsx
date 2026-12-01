@@ -164,7 +164,7 @@ export function AppShell({ uid, game, tokens, level, ads, plan, coachReady, onEd
           <Icon name="sparkle" size={28} />
           <p>
             <b>무료로 계속 연습하기</b>
-            보물상자 · 오픽게임 · 하루 목표로 토큰을 더 받을 수 있어요. 학습 단계는 AI 분석까지 받으면 끝나요.
+            보물상자 · 오픽게임 · 하루 목표로 AI 분석 횟수를 더 받을 수 있어요. 학습 단계는 AI 분석까지 받으면 끝나요.
           </p>
         </div>
       </aside>
@@ -185,10 +185,10 @@ function Stats({ game, level, tokens, compact, onPlus }: { game: GameState; leve
           <span style={{ transform: `scaleX(${level.levelXp / level.levelNeed})` }} />
         </span>
       </span>
-      <span className="stat-chip token" title="오늘 남은 토큰" data-coach="token">
+      <span className="stat-chip token" title="오늘 남은 AI 분석 횟수" data-coach="token">
         <Icon name="coin" size={size} /> <b>{tokens ?? "–"}</b>
       </span>
-      <button className="token-plus" onClick={onPlus} aria-label="토큰 더 받기" data-coach="plus">
+      <button className="token-plus" onClick={onPlus} aria-label="AI 분석 횟수 더 받기" data-coach="plus">
         +
       </button>
     </div>
@@ -203,8 +203,8 @@ function AdDialog({ ads, onClose }: { ads: { used: number; max: number } | null;
     <div className="dialog-backdrop" role="presentation" onClick={busy ? undefined : onClose}>
       <div className="dialog ad-dialog" role="dialog" aria-modal="true" aria-labelledby="ad-title" onClick={(e) => e.stopPropagation()}>
         <Icon name="coin" size={56} />
-        <h2 id="ad-title">광고 보고 토큰 받기</h2>
-        <p>광고를 끝까지 보면 오늘 쓸 토큰 1개를 받아요. 토큰은 AI 분석 · 새 단계에 써요.</p>
+        <h2 id="ad-title">광고 보고 AI 분석 1회 받기</h2>
+        <p>광고를 끝까지 보면 오늘 AI 분석을 1회 더 할 수 있어요.</p>
         {ads && (
           <p className="ad-count">
             오늘 <b>{ads.used}</b> / {ads.max}회

@@ -23,7 +23,7 @@ export function TokenToast() {
     <div className="token-toast" role="status" key={label}>
       <Icon name="coin" size={28} />
       <span>
-        <b>토큰 +1</b> {label}
+        <b>AI 분석 +1</b> {label}
       </span>
     </div>
   );

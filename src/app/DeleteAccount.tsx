@@ -63,7 +63,7 @@ export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {
             <h2 id="delete-title">계정을 삭제할까요?</h2>
             <ul className="dialog-list">
               <li>학습 기록, 경험치, 사용량이 모두 지워지고 되돌릴 수 없어요.</li>
-              <li>남은 웹 이용권과 보유 토큰도 사라져요. 환불은 삭제 전에 <Link to="/refund">환불 규정</Link>에 따라 요청해 주세요.</li>
+              <li>남은 웹 이용권도 사라져요. 환불은 삭제 전에 <Link to="/refund">환불 규정</Link>에 따라 요청해 주세요.</li>
               <li>iPhone 앱의 App Store 구독은 자동으로 해지되지 않아요. iPhone 설정 → Apple 계정 → 구독에서 해지해 주세요.</li>
             </ul>
             {error && (

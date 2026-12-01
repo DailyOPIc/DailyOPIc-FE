@@ -18,28 +18,28 @@ export function TokenHelpDialog({ onClose }: { onClose: () => void }) {
     <div className="dialog-backdrop" role="presentation" onClick={onClose}>
       <div className="dialog token-help" role="dialog" aria-modal="true" aria-labelledby="token-help-title" onClick={(e) => e.stopPropagation()}>
         <Icon name="coin" size={56} />
-        <h2 id="token-help-title">토큰 더 받기</h2>
-        <p>토큰은 매일 자정에 다시 채워져요. 지금 더 필요하면 이렇게 받을 수 있어요.</p>
+        <h2 id="token-help-title">AI 분석 횟수 더 받기</h2>
+        <p>AI 분석 횟수는 매일 자정에 다시 채워져요. 지금 더 필요하면 이렇게 받을 수 있어요.</p>
         <ul className="token-ways">
           <li>
             <Icon name="phone" size={26} />
             <span>
               <b>iPhone 앱에서 광고 보기</b>
-              같은 계정으로 로그인하면 광고 한 편에 토큰 1개, 하루 최대 5개
+              같은 계정으로 로그인하면 광고 한 편에 1회, 하루 최대 5회
             </span>
           </li>
           <li>
             <Icon name="gem" size={26} />
             <span>
               <b>요금제로 매일 더 받기</b>
-              매일 토큰 3~20개, 학습 단계 제한 없음, 광고 없음
+              하루 AI 분석 3~20회, 학습 단계 제한 없음, 광고 없음
             </span>
           </li>
           <li>
             <Icon name="chest" size={26} />
             <span>
               <b>보물상자 · 오픽게임 · 하루 목표</b>
-              학습하면서 토큰을 덤으로 받아요
+              학습하면서 분석 횟수를 덤으로 받아요
             </span>
           </li>
         </ul>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { Marquee } from "../components/Bits";
 import { LogoBuild } from "../components/Demos";
-import { signInWithApple, signInWithGoogle, useAuth } from "../lib/auth";
+import { signInWithApple, signInWithEmail, signInWithGoogle, useAuth } from "../lib/auth";
 
 export function Login() {
   const { user, ready } = useAuth();
@@ -12,6 +12,9 @@ export function Login() {
   const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/study";
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   if (ready && user) return <Navigate to={next} replace />;
 
@@ -28,6 +31,9 @@ export function Login() {
           "auth/unauthorized-domain": "이 주소에서는 아직 로그인을 열지 않았어요.",
           "auth/popup-blocked": "팝업이 차단됐어요. 브라우저에서 팝업을 허용해 주세요.",
           "auth/network-request-failed": "네트워크 연결을 확인해 주세요.",
+          "auth/invalid-credential": "이메일 또는 비밀번호가 맞지 않아요.",
+          "auth/invalid-email": "이메일 형식을 확인해 주세요.",
+          "auth/too-many-requests": "시도가 너무 많아요. 잠시 후 다시 시도해 주세요.",
         };
         // 원인 코드를 함께 보여 줘야 문의가 왔을 때 바로 찾는다.
         setError(`${messages[code] ?? "로그인하지 못했어요. 다시 시도해 주세요."} (${code || "unknown"})`);
@@ -86,6 +92,42 @@ export function Login() {
           <p className="login-error" role="alert">
             {error}
           </p>
+        )}
+
+        {emailOpen ? (
+          <form
+            className="login-email"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(() => signInWithEmail(email, password));
+            }}
+          >
+            <input
+              id="login-email"
+              type="email"
+              autoComplete="username"
+              placeholder="이메일"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="비밀번호"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <button className="login-primary email" disabled={busy || !email || !password}>
+              이메일로 로그인
+            </button>
+          </form>
+        ) : (
+          <button className="login-email-toggle" type="button" onClick={() => setEmailOpen(true)}>
+            이메일로 로그인
+          </button>
         )}
 
         <div className="login-links">

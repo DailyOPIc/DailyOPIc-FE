@@ -10,7 +10,7 @@ const RANK: Record<string, number> = { free: 0, basic: 1, plus: 2, pro: 3 };
 const PLAN_NAME: Record<string, string> = { free: "무료", basic: "베이직", plus: "플러스", pro: "프로" };
 
 const COMPARISON: { title: string; values: string[] }[] = [
-  { title: "데일리 토큰", values: ["1 (+광고 1)", "3", "10", "20"] },
+  { title: "하루 AI 분석", values: ["1회 (+앱 광고)", "3회", "10회", "20회"] },
   { title: "AI 결과 분석", values: ["요약", "전체", "전체", "전체"] },
   { title: "모의고사", values: ["1회 체험", "매일 1회", "하루 3회", "하루 5회"] },
   { title: "학습 일정 자동화", values: ["기본 캘린더", "자동 재조정", "평가 반영 · 시험일 역산", "평가 반영 · 시험일 역산"] },
@@ -174,19 +174,19 @@ export function Membership() {
       </section>
 
       <section className="container prose">
-        <h2 className="section-title">데일리 토큰이란?</h2>
+        <h2 className="section-title">하루 AI 분석 횟수란?</h2>
         <ul>
           <li>오늘의 문제 세트는 매일 무료로 받아요.</li>
-          <li>AI 분석 1회, 또는 새 문제 세트로 바꾸기 1회에 토큰 1개를 써요.</li>
-          <li>녹음, 다시 녹음, 이미 받은 결과를 다시 보는 것은 토큰을 쓰지 않아요.</li>
-          <li>토큰은 매일 자정(한국 시간)에 다시 채워져요. 모의고사는 토큰과 별개로 플랜별 횟수가 있어요.</li>
+          <li>학습 단계의 답변을 AI로 분석할 때 1회씩 써요.</li>
+          <li>녹음, 다시 녹음, 이미 받은 결과를 다시 보는 것은 횟수를 쓰지 않아요.</li>
+          <li>횟수는 매일 자정(한국 시간)에 다시 채워지고, 남은 횟수는 이월되지 않아요. 모의고사는 별도로 플랜별 횟수가 있어요.</li>
         </ul>
         <h2 className="section-title">구독 · 환불 안내</h2>
         <ul>
           {enabled && (
             <>
               <li>웹에서 파는 상품은 30일 이용권뿐이에요. 한 번만 결제되고 자동으로 다시 결제되지 않아요.</li>
-              <li>데일리 토큰은 플랜에 포함된 하루 이용 횟수예요. 따로 사거나 충전할 수 없고 매일 자정에 다시 채워져요.</li>
+              <li>하루 AI 분석 횟수는 요금제에 포함된 이용 횟수예요. 따로 사거나 충전할 수 없고 매일 자정에 다시 채워져요.</li>
               <li>
                 웹 결제 환불은 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 요청해 주세요. 7일 이내 미사용은
                 전액, 사용을 시작한 이용권은 남은 일수만큼 환불돼요.

@@ -213,7 +213,7 @@ export function Home() {
           },
           {
             title: "말하면 바로 별 3개 체크",
-            body: "단어 수 · 속도 · 연결어를 바로 확인하는 간단 체크는 무료예요. 정밀 진단만 토큰을 써요.",
+            body: "단어 수 · 속도 · 연결어를 바로 확인하는 간단 체크는 무료예요. 정밀 진단만 AI 분석 횟수를 써요.",
           },
         ]}
         media={<BoardDemo />}
@@ -296,7 +296,7 @@ export function Home() {
               <strong>언제나 무료</strong>
               <ul>
                 <li>학습 단계 하루 10단계</li>
-                <li>보물상자 · 하루 목표로 토큰 추가</li>
+                <li>보물상자 · 하루 목표로 분석 횟수 추가</li>
                 <li>친구가 보낸 도전장 대결</li>
               </ul>
             </div>
@@ -305,7 +305,7 @@ export function Home() {
               <strong>매일 무료</strong>
               <ul>
                 <li>오픽게임 게임마다 하루 5판</li>
-                <li>AI 분석 데일리 토큰 1개</li>
+                <li>AI 분석 하루 1회</li>
                 <li>레벨 · 연속 학습 기록</li>
               </ul>
             </div>
@@ -314,7 +314,7 @@ export function Home() {
               <strong>베이직부터</strong>
               <ul>
                 <li>학습 단계 제한 없이 이어서</li>
-                <li>AI 분석 토큰 매일 3~20개</li>
+                <li>AI 분석 하루 3~20회</li>
                 <li>교정 · 모범 답안까지 결과 전체</li>
               </ul>
               <Link to="/membership" className="text-link">

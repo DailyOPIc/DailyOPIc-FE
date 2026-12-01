@@ -2482,3 +2482,43 @@ h3 {
 .app-splash-logo .s4 { animation-delay: 0.62s; animation-duration: 0.2s; }
 .app-splash-logo .s5 { animation-delay: 0.78s; animation-duration: 0.45s; }
 .app-splash-name { animation-delay: 0.3s; }
+
+/* 이메일 로그인(운영자가 만든 계정 · 결제대행사 심사용) */
+.login-email-toggle {
+  margin-top: 16px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.82);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.login-email {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+.login-email input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.login-email input:focus-visible {
+  outline: 3px solid #ffd66b;
+  outline-offset: 1px;
+}
+.login-primary.email {
+  margin-top: 2px;
+  background: #ffd66b;
+}
