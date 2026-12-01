@@ -43,9 +43,9 @@ const PAGES: Record<string, { title: string; description?: string }> = {
   },
   "/membership": {
     title: `요금제 · ${BRAND}`,
-    description: "무료 · 베이직 · 플러스 · 프로. 데일리 토큰과 AI 분석, 모의고사 횟수를 비교해 보세요.",
+    description: "무료 · 베이직 · 플러스 · 프로. 하루 AI 분석 횟수와 모의고사 횟수를 비교해 보세요.",
   },
-  "/help": { title: `고객센터 · ${BRAND}`, description: "데일리 토큰, 구독 해지 · 환불, 녹음 문제 등 자주 묻는 질문과 문의 방법." },
+  "/help": { title: `고객센터 · ${BRAND}`, description: "AI 분석 횟수, 구독 해지 · 환불, 녹음 문제 등 자주 묻는 질문과 문의 방법." },
   "/privacy": { title: `개인정보처리방침 · ${BRAND}`, description: "데일리오픽이 처리하는 정보와 이용 목적, 보관 · 파기, 이용자 권리 안내." },
   "/refund": { title: `환불 규정 · ${BRAND}`, description: "데일리오픽 웹 이용권과 App Store 구독의 청약철회 · 환불 기준과 신청 방법." },
   "/terms": { title: `이용약관 · ${BRAND}`, description: "데일리오픽 서비스 이용 조건, 유료 서비스 · 결제, 이용자 의무와 책임을 안내합니다." },

@@ -9,8 +9,8 @@ import { createPortal } from "react-dom";
 const STEPS = [
   { target: "streak", title: "불꽃 = 연속 학습일", body: "하루에 하나라도 학습하면 1일씩 늘어요. 하루를 쉬면 0으로 돌아가요." },
   { target: "level", title: "레벨 = 경험치 통", body: "학습 단계 · 보물상자 · 오픽게임 · 모의고사로 경험치를 채우면 레벨이 올라요. 레벨이 오를수록 통이 커져요." },
-  { target: "token", title: "코인 = 오늘의 토큰", body: "학습 단계의 AI 분석에 1개씩 써요. 매일 자정에 다시 채워져요." },
-  { target: "plus", title: "+ = 토큰 더 받기", body: "앱에서는 광고를 보고 토큰을 더 받을 수 있어요. 보물상자 · 오픽게임 · 하루 목표로도 받아요." },
+  { target: "token", title: "코인 = 오늘의 AI 분석 횟수", body: "학습 단계 답변을 AI로 분석할 때 1회씩 써요. 매일 자정에 다시 채워져요." },
+  { target: "plus", title: "+ = 분석 횟수 더 받기", body: "앱에서는 광고를 보고 더 받을 수 있어요. 보물상자 · 오픽게임 · 하루 목표로도 받아요." },
 ];
 const offKey = (uid: string) => `dailyopic:coach-off:${uid}`;
 

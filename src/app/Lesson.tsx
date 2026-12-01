@@ -144,7 +144,7 @@ export function Lesson(props: Props) {
           {stepNumber}
           <small>단계</small>
         </span>
-        <span className="bar-token" title="오늘 남은 AI 분석 토큰">
+        <span className="bar-token" title="오늘 남은 AI 분석 횟수">
           <Icon name="coin" size={20} /> {tokens ?? "–"}
         </span>
       </header>
@@ -243,7 +243,7 @@ export function Lesson(props: Props) {
             <button className="btn btn-ghost" onClick={record}>
               <Icon name="refresh" size={18} /> 다시 말하기
             </button>
-            <button className="btn btn-primary" onClick={analyze} title="데일리 토큰 1개">
+            <button className="btn btn-primary" onClick={analyze} title="AI 분석 1회">
               <Icon name="sparkle" size={20} /> AI 분석하고 완료
               <span className="cost">
                 <Icon name="coin" size={16} />1
@@ -281,8 +281,8 @@ export function Lesson(props: Props) {
           <div className="sheet-head">
             <Icon name="coin" size={48} />
             <div>
-              <strong>오늘의 AI 분석 토큰을 다 썼어요</strong>
-              <p>단계를 끝내려면 AI 분석이 필요해요. 토큰은 자정에 다시 채워져요. 보물상자 · 오픽게임으로도 토큰을 받을 수 있어요.</p>
+              <strong>오늘의 AI 분석 횟수를 다 썼어요</strong>
+              <p>단계를 끝내려면 AI 분석이 필요해요. 횟수는 자정에 다시 채워져요. 보물상자 · 오픽게임으로도 더 받을 수 있어요.</p>
             </div>
           </div>
           <div className="bar-actions">
@@ -291,11 +291,11 @@ export function Lesson(props: Props) {
                 className="btn btn-secondary"
                 onClick={() => void watchAdForToken().then((ok) => ok && setPhase(pending ? "checked" : "ready"))}
               >
-                광고 보고 토큰 받기
+                광고 보고 1회 더 받기
               </button>
             ) : (
               <button className="btn btn-secondary" onClick={tokenHelp}>
-                토큰 더 받기
+                분석 횟수 더 받기
               </button>
             )}
             <button className="btn btn-primary" onClick={onClose}>

@@ -8,7 +8,7 @@ import { REVIEWS, type Review } from "../site";
 const GRADES = ["NL", "NM", "NH", "IL", "IM1", "IM2", "IM3", "IH", "AL"];
 
 const KEYWORDS = [
-  "오늘의 문제 Q2~Q15",
+  "한 단계씩 실전 문제",
   "질문 듣기",
   "3분 실전 답변",
   "OPIc 예상 등급",
@@ -175,8 +175,8 @@ export function Home() {
         title="고민 없이, 매일 새 문제로 시작"
         points={[
           {
-            title: "나에게 맞춘 Q2~Q15",
-            body: "배경 설문과 목표 등급에 맞춰 실제 시험 순서 그대로 문제가 준비돼요.",
+            title: "나에게 맞춘 실전 문제",
+            body: "배경 설문과 목표 등급에 맞춰 OPIc 유형(설문 · 돌발 · 롤플레이 · 비교 · 심화)이 섞여 나와요.",
           },
           {
             title: "듣고, 바로 말하기",
@@ -208,12 +208,12 @@ export function Home() {
         title="한 문항씩, 별과 경험치를 모아요"
         points={[
           {
-            title: "학습 판 · 보물상자 · 연속 기록",
-            body: "오늘의 세트를 판 위에서 한 칸씩 채워요. 5문항마다 보물상자, 매일 연속 학습 불꽃이 커져요.",
+            title: "학습 경로 · 보물상자 · 레벨",
+            body: "한 단계씩 올라가며 3~5단계마다 보물상자를 열어요. 경험치로 레벨이 오르고, 매일 연속 학습 불꽃이 커져요.",
           },
           {
             title: "말하면 바로 별 3개 체크",
-            body: "단어 수 · 속도 · 연결어를 바로 확인하는 간단 체크는 무료예요. 정밀 진단만 토큰을 써요.",
+            body: "단어 수 · 속도 · 연결어를 바로 확인하는 간단 체크는 무료예요. 정밀 진단만 AI 분석 횟수를 써요.",
           },
         ]}
         media={<BoardDemo />}
@@ -296,7 +296,7 @@ export function Home() {
               <strong>언제나 무료</strong>
               <ul>
                 <li>학습 단계 하루 10단계</li>
-                <li>보물상자 · 하루 목표로 토큰 추가</li>
+                <li>보물상자 · 하루 목표로 분석 횟수 추가</li>
                 <li>친구가 보낸 도전장 대결</li>
               </ul>
             </div>
@@ -305,7 +305,7 @@ export function Home() {
               <strong>매일 무료</strong>
               <ul>
                 <li>오픽게임 게임마다 하루 5판</li>
-                <li>AI 분석 데일리 토큰 1개</li>
+                <li>AI 분석 하루 1회</li>
                 <li>레벨 · 연속 학습 기록</li>
               </ul>
             </div>
@@ -314,7 +314,7 @@ export function Home() {
               <strong>베이직부터</strong>
               <ul>
                 <li>학습 단계 제한 없이 이어서</li>
-                <li>AI 분석 토큰 매일 3~20개</li>
+                <li>AI 분석 하루 3~20회</li>
                 <li>교정 · 모범 답안까지 결과 전체</li>
               </ul>
               <Link to="/membership" className="text-link">
