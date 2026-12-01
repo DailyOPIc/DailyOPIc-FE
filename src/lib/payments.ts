@@ -30,8 +30,8 @@ export const PASS_PRODUCTS: Record<"basic" | "plus" | "pro", WebProduct> = {
 };
 
 export const TOKEN_PRODUCTS: WebProduct[] = [
-  { id: "tokens_10", name: "데일리 토큰 10개", price: 2900 },
-  { id: "tokens_30", name: "데일리 토큰 30개", price: 6900 },
+  { id: "tokens_10", name: "AI 분석 10회 추가", price: 2900 },
+  { id: "tokens_30", name: "AI 분석 30회 추가", price: 6900 },
 ];
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
