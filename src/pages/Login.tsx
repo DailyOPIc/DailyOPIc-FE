@@ -66,7 +66,7 @@ export function Login() {
           로그인만 하면 <mark>오늘의 문제와 AI 분석</mark>을 바로 시작해요
         </p>
         <ul className="login-checks">
-          <li>매일 14문항 실전 세트</li>
+          <li>한 단계씩 이어지는 실전 문제</li>
           <li>예상 등급 · 5개 영역 분석</li>
           <li>잘한 점 · 개선할 점 피드백</li>
         </ul>
